@@ -1,31 +1,82 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aprende inferencia proposicional: verifica argumentos, explora reglas y encuentra contraejemplos con tablas de verdad."><title>InferenciaLab · De las premisas a la conclusión</title><link rel="stylesheet" href="./style.css"><link rel="icon" href="./favicon.svg"><script src="./app.js" defer></script></head>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Un taller de inferencia proposicional para construir argumentos, comprobar su validez y explorar reglas y contraejemplos.">
+  <meta name="theme-color" content="#172838">
+  <title>InferenciaLab · Taller de argumentos</title>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="icon" href="./favicon.svg?v=2">
+  <script src="./app.js" defer></script>
+</head>
 <body>
-<header><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">∴</span>Inferencia<span>Lab</span></a><nav aria-label="Navegación principal"><a href="#laboratorio">Laboratorio</a><a href="#reglas">Reglas</a></nav></header>
-<main>
-<section class="hero"><div><p class="eyebrow">LÓGICA PROPOSICIONAL, PASO A PASO</p><h1>De las premisas<br>a una <em>conclusión.</em></h1><p class="intro">Explora lo que se sigue de tus ideas. Comprueba argumentos y descubre por qué una inferencia funciona… o falla.</p></div><aside class="hero-proof" aria-label="Ejemplo de modus ponens"><span>p → q</span><span>p</span><span class="proof-line">∴ q</span><small>Modus ponens</small></aside></section>
-<section id="laboratorio" class="workspace" aria-label="Laboratorio de inferencia">
-<form id="argument-form" class="panel editor" novalidate>
-<div class="panel-title"><h2>Construye tu argumento</h2><span class="pill">Premisas ⊨ conclusión</span></div>
-<div class="mode-switch"><label><input type="radio" name="mode" value="symbolic" checked><span>Con símbolos</span></label><label><input type="radio" name="mode" value="natural"><span>Con enunciados</span></label></div>
-<div class="example-picker"><label for="example-select">Explora un ejemplo</label><div><select id="example-select"><option value="mp">Modus ponens</option><option value="mt">Modus tollens</option><option value="hs">Silogismo hipotético</option><option value="ds">Silogismo disyuntivo</option><option value="and">Conjunción</option><option value="simp">Simplificación</option><option value="ac">Afirmación del consecuente</option><option value="da">Negación del antecedente</option><option value="inconsistent">Premisas incompatibles</option></select><button type="button" id="load-example" class="secondary">Cargar</button></div></div>
-<div class="field-heading"><h3>Premisas</h3><span>Hasta 8 expresiones</span></div><div id="premises"></div><button id="add-premise" type="button" class="text-button">+ Añadir premisa</button>
-<label class="conclusion-label" for="conclusion"><span class="therefore" aria-hidden="true">∴</span> Conclusión</label><input id="conclusion" class="expression" value="q" maxlength="400" autocomplete="off" spellcheck="false" aria-describedby="syntax-hint">
-<div id="toolbar" class="toolbar" aria-label="Insertar conectores"></div><p id="syntax-hint" class="hint">Usa p, q, r, s, t y u. También puedes escribir ~, &amp;, |, ^, -&gt; y &lt;-&gt;.</p>
-<details class="definitions"><summary>¿Qué representa cada letra?</summary><p class="hint">Puedes cambiar las definiciones y utilizarlas en el modo de enunciados.</p><div class="definition-grid"><label>p<input id="atom-p" value="estudio" maxlength="100" autocomplete="off"></label><label>q<input id="atom-q" value="apruebo" maxlength="100" autocomplete="off"></label><label>r<input id="atom-r" value="celebro" maxlength="100" autocomplete="off"></label><label>s<input id="atom-s" value="trabajo" maxlength="100" autocomplete="off"></label><label>t<input id="atom-t" value="descanso" maxlength="100" autocomplete="off"></label><label>u<input id="atom-u" value="viajo" maxlength="100" autocomplete="off"></label></div></details>
-<p id="error" class="error" role="alert" hidden></p><button id="analyze" type="submit" class="primary">Analizar inferencia</button><p id="engine-status" role="status" class="engine-status">Preparando el laboratorio… La primera carga puede tardar unos segundos.</p>
-</form>
-<section class="panel result" id="result" aria-label="Resultado del análisis" aria-live="polite" aria-busy="true"><div class="panel-title"><h2>Lo que se puede concluir</h2><button id="copy-result" class="text-button" type="button" disabled>Copiar resumen</button></div><div id="empty"><span aria-hidden="true">⊨</span><h3>Una conclusión necesita razones.</h3><p>Introduce tus premisas y comprueba si la sostienen.</p></div><div id="result-content" hidden><div id="verdict" class="verdict"><p class="eyebrow">RESULTADO</p><h3 id="verdict-title"></h3><p id="verdict-text"></p></div><div class="argument-display" id="argument-display"></div><div class="rule-result"><span class="eyebrow">FORMA DE RAZONAMIENTO</span><h3 id="rule-title"></h3><p id="rule-explanation"></p></div><div id="counterexample" class="counterexample" hidden><h3>Un caso que rompe la inferencia</h3><p>Todas las premisas son verdaderas, pero la conclusión es falsa.</p><div id="counter-values"></div></div><div class="stats"><div><strong id="combination-count"></strong><span>combinaciones revisadas</span></div><div><strong id="model-count"></strong><span>con todas las premisas V</span></div></div></div><p class="result-note">Válido no significa que las premisas sean verdaderas en la realidad: significa que, si lo fueran, la conclusión también lo sería.</p></section>
-</section>
-<section id="truth-section" class="panel truth-section" hidden><div class="table-heading"><div><p class="eyebrow">LA EVIDENCIA, A LA VISTA</p><h2>Tabla de verdad del argumento</h2></div><label class="filter"><input type="checkbox" id="only-models"> Solo filas con premisas V</label></div><p class="hint">Busca una fila con todas las premisas V y la conclusión F. Una sola basta para invalidar el argumento.</p><div class="table-scroll"><table id="truth-table"><caption class="sr-only">Verificación de todas las combinaciones de valores de verdad</caption><thead></thead><tbody></tbody></table></div><p id="table-note" class="hint"></p></section>
-<section id="reglas" class="rules-section"><div class="section-intro"><div><p class="eyebrow">HERRAMIENTAS DEL RAZONAMIENTO</p><h2>Reconoce el camino de una inferencia.</h2></div><p>Seis reglas para empezar. El análisis también acepta argumentos que combinan otras estructuras.</p></div><div class="rule-grid">
-<article class="rule-card"><span class="rule-symbol">MP</span><h3>Modus ponens</h3><p>Afirma el antecedente.</p><code>p → q, p ⊨ q</code><button type="button" data-example="mp">Probar esta regla</button></article>
-<article class="rule-card"><span class="rule-symbol">MT</span><h3>Modus tollens</h3><p>Niega el consecuente.</p><code>p → q, ¬q ⊨ ¬p</code><button type="button" data-example="mt">Probar esta regla</button></article>
-<article class="rule-card"><span class="rule-symbol">SH</span><h3>Silogismo hipotético</h3><p>Conecta dos condicionales.</p><code>p → q, q → r ⊨ p → r</code><button type="button" data-example="hs">Probar esta regla</button></article>
-<article class="rule-card"><span class="rule-symbol">SD</span><h3>Silogismo disyuntivo</h3><p>Descarta una alternativa.</p><code>p ∨ q, ¬p ⊨ q</code><button type="button" data-example="ds">Probar esta regla</button></article>
-<article class="rule-card"><span class="rule-symbol">∧</span><h3>Conjunción</h3><p>Reúne dos premisas.</p><code>p, q ⊨ p ∧ q</code><button type="button" data-example="and">Probar esta regla</button></article>
-<article class="rule-card"><span class="rule-symbol">S</span><h3>Simplificación</h3><p>Obtén una parte del conjunto.</p><code>p ∧ q ⊨ p</code><button type="button" data-example="simp">Probar esta regla</button></article>
-</div></section>
-<section class="guide panel"><h2>Antes de sacar conclusiones</h2><details><summary>¿Qué es una inferencia válida?</summary><p>Una conclusión es consecuencia lógica de sus premisas cuando no existe una combinación en la que todas las premisas sean verdaderas y la conclusión sea falsa. Aquí se comprueba mediante una tabla de verdad completa, con hasta seis variables y 64 filas.</p></details><details><summary>¿Por qué un argumento puede fallar?</summary><p>De «si estudio, entonces apruebo» y «apruebo» no se sigue necesariamente «estudio». Podría aprobar por otro motivo. Esta forma es la afirmación del consecuente; la tabla muestra una combinación que la refuta.</p></details><details><summary>¿Qué pasa si las premisas se contradicen?</summary><p>En lógica clásica, unas premisas incompatibles implican formalmente cualquier conclusión. La página lo indica por separado: no existen casos con todas las premisas verdaderas. Esto no demuestra que la conclusión sea verdadera en la realidad.</p></details><details><summary>Conectores y expresiones admitidas</summary><p>Negación ¬ (~), conjunción ∧ (&amp;), disyunción inclusiva ∨ (|), exclusiva ⊕ (^ o xor), condicional → (-&gt;) y bicondicional ↔ (&lt;-&gt;). Prioridad: ¬, ∧, (∨ y ⊕), →, ↔. Las disyunciones se agrupan a la izquierda; los condicionales encadenados, a la derecha. Usa paréntesis para indicar otro alcance.</p><p>En enunciados utiliza las definiciones exactas de las letras: «si estudio entonces apruebo», «estudio pero apruebo», «estudio o apruebo, pero no ambos» o «no es cierto que (estudio y apruebo)». «Solo si» conserva el orden; «si» entre proposiciones lo invierte. No se interpretan frases libres, cuantificadores ni relaciones causales o temporales.</p></details></section>
-</main><footer><a class="brand" href="#">Inferencia<span>Lab</span></a><span>Piensa. Comprueba. Comprende.</span></footer><noscript>Activa JavaScript para utilizar el laboratorio.</noscript>
-</body></html>
+<a class="skip-link" href="#laboratorio">Ir al laboratorio</a>
+<aside class="rail" aria-label="Navegación del laboratorio">
+  <a class="brand" href="#" aria-label="InferenciaLab, inicio"><span class="brand-mark" aria-hidden="true">⊨</span><span>inferencia<span class="brand-lab">lab.</span></span></a>
+  <p class="rail-label">TU MESA DE TRABAJO</p>
+  <nav aria-label="Navegación principal">
+    <a class="rail-link selected" href="#laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Laboratorio</a>
+    <a class="rail-link" href="#result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/><path d="M19 13v6H5V5h8"/></svg>Resultado</a>
+    <a class="rail-link" href="#reglas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 5v14M9 10h10"/></svg>Reglas de inferencia</a>
+    <a class="rail-link" href="#guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M12 5C9 3 5 3 3 4v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-2-1-6-1-9 1Z"/></svg>Guía de uso</a>
+  </nav>
+  <div class="rail-note"><span aria-hidden="true">∴</span><p>Las buenas conclusiones<br>empiezan con<br><strong>buenas razones.</strong></p></div>
+  <div class="rail-footer">LÓGICA PROPOSICIONAL<br><span>Un espacio para pensar mejor.</span></div>
+</aside>
+
+<div class="app-shell">
+  <header class="topbar"><p>LABORATORIO <span>/</span> Inferencia proposicional</p><span class="topbar-symbols" aria-hidden="true">¬ &nbsp; ∧ &nbsp; ∨ &nbsp; ⊕ &nbsp; → &nbsp; ↔</span></header>
+  <main>
+    <section class="intro" aria-labelledby="page-title"><div><p class="eyebrow">CONSTRUYE · COMPRUEBA · COMPRENDE</p><h1 id="page-title">Pon tus ideas a prueba.</h1><p>Escribe tus premisas, plantea una conclusión y descubre si una cosa se sigue de la otra.</p></div><div class="intro-note"><span>Hasta 8 premisas</span><span>6 variables</span><span>Tabla completa</span></div></section>
+
+    <section id="laboratorio" class="workspace" aria-label="Laboratorio de inferencia">
+      <form id="argument-form" class="editor paper" novalidate>
+        <div class="section-heading"><div><p class="eyebrow">TU ARGUMENTO</p><h2>De qué partimos</h2></div><fieldset class="mode-switch"><legend class="sr-only">Modo de entrada</legend><label><input type="radio" name="mode" value="symbolic" checked><span>Con símbolos</span></label><label><input type="radio" name="mode" value="natural"><span>Con enunciados</span></label></fieldset></div>
+        <div class="compose-grid">
+          <div class="premises-area"><div class="field-heading"><h3>Premisas</h3><span>Lo que tomas como punto de partida</span></div><div id="premises"></div><button id="add-premise" type="button" class="text-button add-button">+ Añadir premisa</button></div>
+          <div class="conclusion-area"><label class="conclusion-label" for="conclusion"><span aria-hidden="true">∴</span> Conclusión</label><p>Lo que quieres comprobar.</p><input id="conclusion" class="expression" value="q" maxlength="400" autocomplete="off" spellcheck="false" aria-describedby="syntax-hint"><p class="conclusion-note">La pregunta es: si las premisas fueran verdaderas, ¿esta conclusión tendría que serlo?</p></div>
+        </div>
+        <div class="symbol-strip"><span class="symbol-strip-label">CONECTORES</span><div id="toolbar" class="toolbar" aria-label="Insertar conectores"></div><span class="symbol-strip-help">Se insertan en el campo que estés editando.</span></div>
+        <p id="syntax-hint" class="hint">Usa p, q, r, s, t y u. También puedes escribir ~, &amp;, |, ^, -&gt; y &lt;-&gt;.</p>
+        <details class="definitions"><summary>Define qué significa cada letra</summary><p class="hint">Utiliza estas mismas palabras cuando escribas enunciados.</p><div class="definition-grid"><label>p<input id="atom-p" value="estudio" maxlength="100" autocomplete="off"></label><label>q<input id="atom-q" value="apruebo" maxlength="100" autocomplete="off"></label><label>r<input id="atom-r" value="celebro" maxlength="100" autocomplete="off"></label><label>s<input id="atom-s" value="trabajo" maxlength="100" autocomplete="off"></label><label>t<input id="atom-t" value="descanso" maxlength="100" autocomplete="off"></label><label>u<input id="atom-u" value="viajo" maxlength="100" autocomplete="off"></label></div></details>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="editor-actions"><div class="example-picker"><label for="example-select">¿Quieres empezar con un ejemplo?</label><div><select id="example-select"><option value="mp">Modus ponens</option><option value="mt">Modus tollens</option><option value="hs">Silogismo hipotético</option><option value="ds">Silogismo disyuntivo</option><option value="and">Conjunción</option><option value="simp">Simplificación</option><option value="ac">Afirmación del consecuente</option><option value="da">Negación del antecedente</option><option value="inconsistent">Premisas incompatibles</option></select><button type="button" id="load-example" class="secondary">Cargar</button></div></div><div class="analyze-action"><button id="analyze" type="submit" class="primary">Analizar inferencia</button><span class="keyboard-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></div></div>
+        <p id="engine-status" role="status" class="engine-status">Preparando el laboratorio… La primera carga puede tardar unos segundos.</p>
+      </form>
+
+      <section class="result paper" id="result" aria-label="Resultado del análisis" aria-live="polite" aria-busy="true">
+        <div class="section-heading"><div><p class="eyebrow">LO QUE SE SIGUE</p><h2>El resultado, con razones</h2></div><button id="copy-result" class="secondary" type="button" disabled>Copiar resumen</button></div>
+        <div id="empty"><span aria-hidden="true">⊨</span><div><h3>Tu argumento está por explorar.</h3><p>Completa las premisas y la conclusión. Después, pulsa «Analizar inferencia».</p></div></div>
+        <div id="result-content" hidden>
+          <div class="result-overview"><div id="verdict" class="verdict"><p class="eyebrow">VEREDICTO</p><h3 id="verdict-title"></h3><p id="verdict-text"></p></div><div class="argument-display" id="argument-display" aria-label="Estructura simbólica del argumento"></div></div>
+          <div class="result-details"><div class="rule-result"><span class="eyebrow">CÓMO SE RELACIONAN LAS IDEAS</span><h3 id="rule-title"></h3><p id="rule-explanation"></p></div><div class="stats"><div><strong id="combination-count"></strong><span>combinaciones revisadas</span></div><div><strong id="model-count"></strong><span>con todas las premisas V</span></div></div></div>
+          <div id="counterexample" class="counterexample" hidden><div><h3>Este caso basta para refutarlo.</h3><p>Todas las premisas son verdaderas y la conclusión es falsa.</p></div><div id="counter-values"></div></div>
+        </div>
+        <p class="result-note"><strong>Validez ≠ verdad de los hechos.</strong> Un argumento válido garantiza la conclusión si sus premisas son verdaderas; no demuestra que esas premisas ocurran en la realidad.</p>
+      </section>
+    </section>
+
+    <section id="truth-section" class="truth-section paper" hidden><div class="section-heading"><div><p class="eyebrow">REVISA LA EVIDENCIA</p><h2>Cada combinación cuenta.</h2></div><label class="filter"><input type="checkbox" id="only-models"> Solo filas con premisas V</label></div><p class="hint">Esta es la tabla de verdad del argumento. Una fila con todas las premisas V y la conclusión F es un contraejemplo.</p><div class="table-scroll"><table id="truth-table"><caption class="sr-only">Tabla de verdad: todas las combinaciones del argumento</caption><thead></thead><tbody></tbody></table></div><p id="table-note" class="hint"></p></section>
+
+    <section id="reglas" class="rules-section"><div class="section-heading"><div><p class="eyebrow">TU CAJA DE HERRAMIENTAS</p><h2>Reconoce la forma de razonar.</h2></div><p class="section-description">Carga una regla, cambia sus premisas<br>y explora qué sucede.</p></div><div class="rule-grid">
+      <article class="rule-card"><span class="rule-symbol">MP</span><div><h3>Modus ponens</h3><p>Del antecedente al consecuente.</p><code>p → q, p ⊨ q</code></div><button type="button" data-example="mp" aria-label="Explorar modus ponens">Explorar</button></article>
+      <article class="rule-card"><span class="rule-symbol">MT</span><div><h3>Modus tollens</h3><p>La negación que permite retroceder.</p><code>p → q, ¬q ⊨ ¬p</code></div><button type="button" data-example="mt" aria-label="Explorar modus tollens">Explorar</button></article>
+      <article class="rule-card"><span class="rule-symbol">SH</span><div><h3>Silogismo hipotético</h3><p>Encadena dos condicionales.</p><code>p → q, q → r ⊨ p → r</code></div><button type="button" data-example="hs" aria-label="Explorar silogismo hipotético">Explorar</button></article>
+      <article class="rule-card"><span class="rule-symbol">SD</span><div><h3>Silogismo disyuntivo</h3><p>Descarta una de las alternativas.</p><code>p ∨ q, ¬p ⊨ q</code></div><button type="button" data-example="ds" aria-label="Explorar silogismo disyuntivo">Explorar</button></article>
+      <article class="rule-card"><span class="rule-symbol">∧</span><div><h3>Conjunción</h3><p>Reúne dos afirmaciones.</p><code>p, q ⊨ p ∧ q</code></div><button type="button" data-example="and" aria-label="Explorar conjunción">Explorar</button></article>
+      <article class="rule-card"><span class="rule-symbol">S</span><div><h3>Simplificación</h3><p>Extrae una parte de la conjunción.</p><code>p ∧ q ⊨ p</code></div><button type="button" data-example="simp" aria-label="Explorar simplificación">Explorar</button></article>
+    </div></section>
+
+    <section id="guia" class="guide paper"><div class="guide-intro"><p class="eyebrow">UNA PAUSA PARA ENTENDER</p><h2>Las preguntas<br>que vale la pena hacer.</h2><p>No basta con obtener una respuesta.<br>La idea es comprenderla.</p></div><div class="guide-questions">
+      <details><summary>¿Cuándo es válida una inferencia?</summary><p>Cuando no existe ninguna combinación con todas las premisas verdaderas y la conclusión falsa. El laboratorio comprueba todas las asignaciones posibles de las variables utilizadas: hasta seis variables y 64 filas.</p></details>
+      <details><summary>¿Cómo se reconoce un razonamiento inválido?</summary><p>Un solo contraejemplo es suficiente. Por ejemplo, de «si estudio, entonces apruebo» y «apruebo» no se deduce «estudio»: aprobar no obliga a que se haya estudiado. Esta forma se conoce como afirmación del consecuente.</p></details>
+      <details><summary>¿Y si las premisas se contradicen?</summary><p>Las premisas incompatibles no pueden ser verdaderas al mismo tiempo. En lógica clásica implican formalmente cualquier conclusión; por eso el laboratorio señala la inconsistencia como caso especial. Esto no prueba que la conclusión sea verdadera en la realidad.</p></details>
+      <details><summary>¿Qué símbolos y expresiones puedo utilizar?</summary><p>Negación ¬ (~), conjunción ∧ (&amp;), disyunción inclusiva ∨ (|), exclusiva ⊕ (^ o xor), condicional → (-&gt;) y bicondicional ↔ (&lt;-&gt;). Prioridad: ¬, ∧, (∨ y ⊕), →, ↔. Las disyunciones se agrupan a la izquierda y los condicionales a la derecha. Usa paréntesis para otro alcance.</p><p>En enunciados utiliza las definiciones exactas de las letras: «si estudio entonces apruebo», «estudio pero apruebo», «estudio o apruebo, pero no ambos». «No es cierto que» niega lo que sigue: agrupa una expresión completa con paréntesis. «Solo si» conserva el orden; «si» entre proposiciones lo invierte. No se interpretan frases libres, cuantificadores ni relaciones causales o temporales.</p></details>
+    </div></section>
+  </main>
+  <footer><span><strong>InferenciaLab</strong> · Taller de argumentos</span><span>Construido para explorar, no para memorizar.</span></footer>
+</div>
+<noscript>Activa JavaScript para utilizar el laboratorio.</noscript>
+</body>
+</html>
