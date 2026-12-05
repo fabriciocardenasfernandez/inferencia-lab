@@ -1,0 +1,1 @@
+{"name":"inferencia-lab","private":true,"version":"1.0.0","scripts":{"check":"node --check dist/app.js"}}
