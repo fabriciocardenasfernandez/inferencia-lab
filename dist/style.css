@@ -20,3 +20,10 @@
 @media(max-width:1000px){.connectors-grid{grid-template-columns:1fr}.connectors-section>.section-heading{flex-direction:column;gap:8px}.connector-card{padding:21px}}
 @media(max-width:480px){.connector-heading{gap:9px}.connector-heading h3{font-size:15px}.connector-heading code{font-size:13px}.connector-card{padding:18px}.connector-sentence{font-size:16px}}
 @media(max-height:860px) and (min-width:761px){.rail-note{display:none}.rail-footer{margin-top:auto}}
+
+/* Keep the chosen slogan readable at the top and beside every section. */
+.brand-slogan{display:block;margin:13px auto 0;max-width:190px;color:#c0f8ff;text-align:center;font-size:12px;line-height:1.65;font-weight:500;white-space:normal}.rail-label{margin-top:22px}
+.intro>div>p.intro-slogan{display:block;margin:17px 0 0;max-width:680px;padding:15px 18px;border-left:4px solid var(--accent);border-radius:0 6px 6px 0;background:#e5fafd;color:#12394d;font-size:20px;font-weight:600;line-height:1.55;letter-spacing:0}.intro>div:first-child{min-width:0}.rail-footer{margin-top:auto}
+@media(max-height:1000px) and (min-width:761px){.rail-note{display:none}}
+@media(max-width:760px){.brand-slogan{max-width:none;margin:7px 0 2px;text-align:left;font-size:12px;line-height:1.5}.intro>div>p.intro-slogan{font-size:18px;padding:13px 15px}html{scroll-padding-top:175px}}
+@media(max-width:480px){.intro>div>p.intro-slogan{font-size:17px}.brand-slogan{font-size:11px}}
