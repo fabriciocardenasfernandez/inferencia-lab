@@ -47,9 +47,9 @@ El nombre de una regla se asigna únicamente a coincidencias sintácticas direct
 
 ## Entrada
 
-Símbolos: `¬` o `~` o `!`; `∧` o `&`; `∨` o `|`; `⊕` o `^` o `xor`; `→` o `->`; `↔` o `<->`.
+Símbolos: `¬` o `~` o `!`; `∧` o `&`; `∨` o `|`; `△` (también `Δ`, `⊕`, `^` o `xor`); `→` o `->`; `↔` o `<->`.
 
-Prioridad: ¬, ∧, (∨ y ⊕), →, ↔. Las disyunciones se agrupan por la izquierda; los condicionales, por la derecha. Usa paréntesis para indicar otro alcance. Hay un límite de 400 caracteres y 100 elementos por expresión.
+Prioridad: ¬, ∧, (∨ y △), →, ↔. Las disyunciones se agrupan por la izquierda; los condicionales, por la derecha. Usa paréntesis para indicar otro alcance. Hay un límite de 400 caracteres y 100 elementos por expresión.
 
 En enunciados, usa exactamente las definiciones de las letras y los conectores admitidos: `si estudio entonces apruebo`, `estudio pero apruebo`, `no es cierto que (estudio y apruebo)`, `estudio o apruebo, pero no ambos`. «Solo si» conserva el orden (p solo si q = p → q), mientras que «si» entre proposiciones lo invierte (p si q = q → p). Las variantes adversativas se tratan como conjunciones de dos afirmaciones; no se analizan sus matices lingüísticos. No se traducen frases libres, cuantificadores ni relaciones temporales o causales.
 

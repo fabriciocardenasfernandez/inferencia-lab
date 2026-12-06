@@ -8,7 +8,7 @@
   <title>InferenciaLab · Taller de argumentos</title>
   <link rel="stylesheet" href="./style.css?v=3">
   <link rel="icon" href="./favicon.svg?v=2">
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#laboratorio">Ir al laboratorio</a>
@@ -26,7 +26,7 @@
 </aside>
 
 <div class="app-shell">
-  <header class="topbar"><p>LABORATORIO <span>/</span> Inferencia proposicional</p><span class="topbar-symbols" aria-hidden="true">¬ &nbsp; ∧ &nbsp; ∨ &nbsp; ⊕ &nbsp; → &nbsp; ↔</span></header>
+  <header class="topbar"><p>LABORATORIO <span>/</span> Inferencia proposicional</p><span class="topbar-symbols" aria-hidden="true">¬ &nbsp; ∧ &nbsp; ∨ &nbsp; △ &nbsp; → &nbsp; ↔</span></header>
   <main>
     <section class="intro" aria-labelledby="page-title"><div><p class="eyebrow">CONSTRUYE · COMPRUEBA · COMPRENDE</p><h1 id="page-title">Pon tus ideas a prueba.</h1><p>Escribe tus premisas, plantea una conclusión y descubre si una cosa se sigue de la otra.</p></div><div class="intro-note"><span>Hasta 8 premisas</span><span>6 variables</span><span>Tabla completa</span></div></section>
 
@@ -72,7 +72,7 @@
       <details><summary>¿Cuándo es válida una inferencia?</summary><p>Cuando no existe ninguna combinación con todas las premisas verdaderas y la conclusión falsa. El laboratorio comprueba todas las asignaciones posibles de las variables utilizadas: hasta seis variables y 64 filas.</p></details>
       <details><summary>¿Cómo se reconoce un razonamiento inválido?</summary><p>Un solo contraejemplo es suficiente. Por ejemplo, de «si estudio, entonces apruebo» y «apruebo» no se deduce «estudio»: aprobar no obliga a que se haya estudiado. Esta forma se conoce como afirmación del consecuente.</p></details>
       <details><summary>¿Y si las premisas se contradicen?</summary><p>Las premisas incompatibles no pueden ser verdaderas al mismo tiempo. En lógica clásica implican formalmente cualquier conclusión; por eso el laboratorio señala la inconsistencia como caso especial. Esto no prueba que la conclusión sea verdadera en la realidad.</p></details>
-      <details><summary>¿Qué símbolos y expresiones puedo utilizar?</summary><p>Negación ¬ (~), conjunción ∧ (&amp;), disyunción inclusiva ∨ (|), exclusiva ⊕ (^ o xor), condicional → (-&gt;) y bicondicional ↔ (&lt;-&gt;). Prioridad: ¬, ∧, (∨ y ⊕), →, ↔. Las disyunciones se agrupan a la izquierda y los condicionales a la derecha. Usa paréntesis para otro alcance.</p><p>En enunciados utiliza las definiciones exactas de las letras: «si estudio entonces apruebo», «estudio pero apruebo», «estudio o apruebo, pero no ambos». «No es cierto que» niega lo que sigue: agrupa una expresión completa con paréntesis. «Solo si» conserva el orden; «si» entre proposiciones lo invierte. No se interpretan frases libres, cuantificadores ni relaciones causales o temporales.</p></details>
+      <details><summary>¿Qué símbolos y expresiones puedo utilizar?</summary><p>Negación ¬ (~), conjunción ∧ (&amp;), disyunción inclusiva ∨ (|), exclusiva △ (también ⊕, ^ o xor), condicional → (-&gt;) y bicondicional ↔ (&lt;-&gt;). Prioridad: ¬, ∧, (∨ y △), →, ↔. Las disyunciones se agrupan a la izquierda y los condicionales a la derecha. Usa paréntesis para otro alcance.</p><p>En enunciados utiliza las definiciones exactas de las letras: «si estudio entonces apruebo», «estudio pero apruebo», «estudio o apruebo, pero no ambos». «No es cierto que» niega lo que sigue: agrupa una expresión completa con paréntesis. «Solo si» conserva el orden; «si» entre proposiciones lo invierte. No se interpretan frases libres, cuantificadores ni relaciones causales o temporales.</p></details>
     </div></section>
   </main>
   <footer><span><strong>InferenciaLab</strong> · Taller de argumentos</span><span>Construido para explorar, no para memorizar.</span></footer>

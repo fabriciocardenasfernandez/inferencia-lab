@@ -65,6 +65,21 @@ class InferenceTests(unittest.TestCase):
         self.assertTrue(analyze(["p ^ q", "p"], "~q")["valid"])
         self.assertFalse(analyze(["p | q", "p"], "~q")["valid"])
 
+    def test_triangle_xor_notation(self):
+        for spelling in ("△", "Δ", "⊕", "^", "xor"):
+            with self.subTest(spelling=spelling):
+                result = analyze([f"p {spelling} q"], "p | q")
+                self.assertTrue(result["valid"])
+                self.assertEqual(result["premises"], ["(p △ q)"])
+                self.assertEqual([row["premises"][0] for row in result["rows"]],
+                                 [False, True, True, False])
+        natural = analyze(["estudio o apruebo, pero no ambos"], "estudio o apruebo", mode="natural")
+        self.assertEqual(natural["premises"], ["(p △ q)"])
+        self.assertTrue(natural["valid"])
+        for sign in ("△", "Δ"):
+            atoms = dict(m.DEFAULTS, p=f"estudio {sign} apruebo")
+            self.assertIn("error", analyze(["p"], "p", atoms=atoms))
+
     def test_general_semantic_consequence(self):
         result = analyze(["p -> q", "q -> r", "p"], "r")
         self.assertTrue(result["valid"])

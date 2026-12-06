@@ -62,7 +62,7 @@ function loadExample(key) {
 function toolbar() {
   const natural = mode()==='natural';
   $("#syntax-hint").textContent=natural ? 'Usa las definiciones exactas de las letras. Puedes consultar y cambiar su significado abajo.' : 'Usa p, q, r, s, t y u. También puedes escribir ~, &, |, ^, -> y <->.';
-  const options=natural ? [['no','no '],['y',' y '],['o',' o '],['si','si '],['entonces',' entonces '],['si y solo si',' si y solo si '],['(', '('],[')',')']] : [...'¬∧∨⊕→↔()'].map(s=>[s,s]);
+  const options=natural ? [['no','no '],['y',' y '],['o',' o '],['si','si '],['entonces',' entonces '],['si y solo si',' si y solo si '],['(', '('],[')',')']] : [...'¬∧∨△→↔()'].map(s=>[s,s]);
   $("#toolbar").replaceChildren();
   for (const [label,text] of options) {
     const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-label','Insertar '+label);
@@ -115,7 +115,7 @@ async function initialize() {
     }else{
       const indexURL='https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
       if(!window.loadPyodide)await loadScript(indexURL+'pyodide.js');
-      const [python,response]=await Promise.all([window.loadPyodide({indexURL}),fetch('./motor_inferencia.py')]);
+      const [python,response]=await Promise.all([window.loadPyodide({indexURL}),fetch('./motor_inferencia.py?v=4')]);
       if(!response.ok)throw new Error('No se pudo cargar el motor.');
       python.FS.writeFile('/home/pyodide/motor_inferencia.py',await response.text());
       python.runPython('from motor_inferencia import analyze_json');

@@ -17,7 +17,7 @@ WORDS = {
     "IF": ["siempre que", "con tal de que", "con tal que", "si"], "THEN": ["entonces"],
     "EXCLUSIVE": ["pero no ambos a la vez", "pero no ambas a la vez", "pero no ambos", "pero no ambas", "pero no los dos", "pero no a la vez"],
 }
-SYMBOLS = [("<->", "↔"), ("->", "→"), ("xor", "⊕"), ("~", "¬"), ("!", "¬"),
+SYMBOLS = [("<->", "↔"), ("->", "→"), ("△", "⊕"), ("δ", "⊕"), ("xor", "⊕"), ("~", "¬"), ("!", "¬"),
            ("&", "∧"), ("|", "∨"), ("^", "⊕")] + [(s, s) for s in "¬∧∨⊕→↔pqrstu"]
 
 
@@ -151,7 +151,8 @@ def symbolic(node):
         return node.op
     if node.op == "¬":
         return "¬" + symbolic(node.left)
-    return f"({symbolic(node.left)} {node.op} {symbolic(node.right)})"
+    operator = "△" if node.op == "⊕" else node.op
+    return f"({symbolic(node.left)} {operator} {symbolic(node.right)})"
 
 
 def sentence(node, atoms):
@@ -231,7 +232,7 @@ def analyze(payload):
         if len({normalize(value) for value in atoms.values()}) != len(atoms):
             raise InputError("Cada letra debe tener una definición diferente.")
         reserved = {phrase for phrases in WORDS.values() for phrase in phrases}
-        if any(normalize(value) in reserved or re.search(r"[(),.;:¬∧∨⊕→↔~!&|<>^]", value) for value in atoms.values()):
+        if any(normalize(value) in reserved or re.search(r"[(),.;:¬∧∨⊕△Δδ→↔~!&|<>^]", value) for value in atoms.values()):
             raise InputError("Define proposiciones simples, sin signos lógicos ni conectores aislados.")
         parsed = []
         for index, text in enumerate(premises + [payload.get("conclusion")]):
