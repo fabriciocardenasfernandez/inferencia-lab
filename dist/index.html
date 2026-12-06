@@ -6,7 +6,7 @@
   <meta name="description" content="Un taller de inferencia proposicional para construir argumentos, comprobar su validez y explorar reglas y contraejemplos.">
   <meta name="theme-color" content="#06123a">
   <title>LogicLab · Taller de argumentos</title>
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=6">
   <link rel="icon" href="./favicon.svg?v=5">
   <script src="./app.js?v=4" defer></script>
 </head>
@@ -18,6 +18,7 @@
   <nav aria-label="Navegación principal">
     <a class="rail-link selected" href="#laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Laboratorio</a>
     <a class="rail-link" href="#result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/><path d="M19 13v6H5V5h8"/></svg>Resultado</a>
+    <a class="rail-link" href="#conectores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 18 7-12 7 12M4 21h16"/></svg>Conectores</a>
     <a class="rail-link" href="#reglas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 5v14M9 10h10"/></svg>Reglas de inferencia</a>
     <a class="rail-link" href="#guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M12 5C9 3 5 3 3 4v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-2-1-6-1-9 1Z"/></svg>Guía de uso</a>
   </nav>
@@ -39,6 +40,7 @@
         </div>
         <div class="symbol-strip"><span class="symbol-strip-label">CONECTORES</span><div id="toolbar" class="toolbar" aria-label="Insertar conectores"></div><span class="symbol-strip-help">Se insertan en el campo que estés editando.</span></div>
         <p id="syntax-hint" class="hint">Usa p, q, r, s, t y u. También puedes escribir ~, &amp;, |, ^, -&gt; y &lt;-&gt;.</p>
+        <p class="connector-help"><a href="#conectores">¿Qué significa cada conector? Ver ejemplos sencillos →</a></p>
         <details class="definitions"><summary>Define qué significa cada letra</summary><p class="hint">Utiliza estas mismas palabras cuando escribas enunciados.</p><div class="definition-grid"><label>p<input id="atom-p" value="estudio" maxlength="100" autocomplete="off"></label><label>q<input id="atom-q" value="apruebo" maxlength="100" autocomplete="off"></label><label>r<input id="atom-r" value="celebro" maxlength="100" autocomplete="off"></label><label>s<input id="atom-s" value="trabajo" maxlength="100" autocomplete="off"></label><label>t<input id="atom-t" value="descanso" maxlength="100" autocomplete="off"></label><label>u<input id="atom-u" value="viajo" maxlength="100" autocomplete="off"></label></div></details>
         <p id="error" class="error" role="alert" hidden></p>
         <div class="editor-actions"><div class="example-picker"><label for="example-select">¿Quieres empezar con un ejemplo?</label><div><select id="example-select"><option value="mp">Modus ponens</option><option value="mt">Modus tollens</option><option value="hs">Silogismo hipotético</option><option value="ds">Silogismo disyuntivo</option><option value="and">Conjunción</option><option value="simp">Simplificación</option><option value="ac">Afirmación del consecuente</option><option value="da">Negación del antecedente</option><option value="inconsistent">Premisas incompatibles</option></select><button type="button" id="load-example" class="secondary">Cargar</button></div></div><div class="analyze-action"><button id="analyze" type="submit" class="primary">Analizar inferencia</button><span class="keyboard-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></div></div>
@@ -58,6 +60,45 @@
     </section>
 
     <section id="truth-section" class="truth-section paper" hidden><div class="section-heading"><div><p class="eyebrow">REVISA LA EVIDENCIA</p><h2>Cada combinación cuenta.</h2></div><label class="filter"><input type="checkbox" id="only-models"> Solo filas con premisas V</label></div><p class="hint">Esta es la tabla de verdad del argumento. Una fila con todas las premisas V y la conclusión F es un contraejemplo.</p><div class="table-scroll"><table id="truth-table"><caption class="sr-only">Tabla de verdad: todas las combinaciones del argumento</caption><thead></thead><tbody></tbody></table></div><p id="table-note" class="hint"></p></section>
+
+    <section id="conectores" class="connectors-section" aria-labelledby="connectors-title">
+      <div class="section-heading"><div><p class="eyebrow">EMPIEZA POR LO SENCILLO</p><h2 id="connectors-title">Conoce los conectores lógicos.</h2></div><span class="connectors-key">V = verdadero · F = falso</span></div>
+      <p class="connectors-intro">Cada conector une o modifica proposiciones. Mira el ejemplo y abre su tabla para descubrir cuándo es verdadero.</p>
+      <p class="connectors-scope">Las letras se definen por separado en cada ejemplo. En el laboratorio puedes cambiar su significado en «Define qué significa cada letra».</p>
+      <div class="connectors-grid">
+        <article class="connector-card" id="ejemplo-negacion">
+          <div class="connector-heading"><span class="connector-symbol" aria-hidden="true">¬</span><h3>Negación</h3><code>¬p</code></div>
+          <p class="connector-atoms">p = «llueve»</p><p class="connector-sentence">«No llueve.»</p><p class="connector-meaning">Cambia el valor de verdad: si llueve es verdadero, «no llueve» es falso, y viceversa.</p>
+          <details class="connector-truth"><summary>Ver tabla de verdad: negación</summary><div class="table-scroll"><table><caption class="sr-only">Tabla de verdad de negación</caption><thead><tr><th scope="col">p</th><th scope="col">¬p</th></tr></thead><tbody><tr><td>V</td><td class="truth-false">F</td></tr><tr><td>F</td><td class="truth-true">V</td></tr></tbody></table></div></details>
+        </article>
+        <article class="connector-card" id="ejemplo-conjuncion">
+          <div class="connector-heading"><span class="connector-symbol" aria-hidden="true">∧</span><h3>Conjunción</h3><code>p ∧ q</code></div>
+          <p class="connector-atoms">p = «estudio» · q = «trabajo»</p><p class="connector-sentence">«Estudio y trabajo.»</p><p class="connector-meaning">Es verdadera solo cuando se cumplen las dos proposiciones.</p>
+          <details class="connector-truth"><summary>Ver tabla de verdad: conjunción</summary><div class="table-scroll"><table><caption class="sr-only">Tabla de verdad de conjunción</caption><thead><tr><th scope="col">p</th><th scope="col">q</th><th scope="col">p ∧ q</th></tr></thead><tbody><tr><td>V</td><td>V</td><td class="truth-true">V</td></tr><tr><td>V</td><td>F</td><td class="truth-false">F</td></tr><tr><td>F</td><td>V</td><td class="truth-false">F</td></tr><tr><td>F</td><td>F</td><td class="truth-false">F</td></tr></tbody></table></div></details>
+        </article>
+        <article class="connector-card" id="ejemplo-disyuncion">
+          <div class="connector-heading"><span class="connector-symbol" aria-hidden="true">∨</span><h3>Disyunción inclusiva</h3><code>p ∨ q</code></div>
+          <p class="connector-atoms">p = «tomo té» · q = «tomo café»</p><p class="connector-sentence">«Tomo té o tomo café.»</p><p class="connector-meaning">Es verdadera si se cumple al menos una. También permite que tome ambas bebidas.</p>
+          <details class="connector-truth"><summary>Ver tabla de verdad: disyunción inclusiva</summary><div class="table-scroll"><table><caption class="sr-only">Tabla de verdad de disyunción inclusiva</caption><thead><tr><th scope="col">p</th><th scope="col">q</th><th scope="col">p ∨ q</th></tr></thead><tbody><tr><td>V</td><td>V</td><td class="truth-true">V</td></tr><tr><td>V</td><td>F</td><td class="truth-true">V</td></tr><tr><td>F</td><td>V</td><td class="truth-true">V</td></tr><tr><td>F</td><td>F</td><td class="truth-false">F</td></tr></tbody></table></div></details>
+        </article>
+        <article class="connector-card" id="ejemplo-exclusiva">
+          <div class="connector-heading"><span class="connector-symbol" aria-hidden="true">△</span><h3>Disyunción exclusiva</h3><code>p △ q</code></div>
+          <p class="connector-atoms">p = «tomo té» · q = «tomo café»</p><p class="connector-sentence">«Tomo té o tomo café, pero no ambos.»</p><p class="connector-meaning">Es verdadera cuando se cumple exactamente una. Si tomo ambas bebidas, es falsa.</p>
+          <details class="connector-truth"><summary>Ver tabla de verdad: disyunción exclusiva</summary><div class="table-scroll"><table><caption class="sr-only">Tabla de verdad de disyunción exclusiva</caption><thead><tr><th scope="col">p</th><th scope="col">q</th><th scope="col">p △ q</th></tr></thead><tbody><tr><td>V</td><td>V</td><td class="truth-false">F</td></tr><tr><td>V</td><td>F</td><td class="truth-true">V</td></tr><tr><td>F</td><td>V</td><td class="truth-true">V</td></tr><tr><td>F</td><td>F</td><td class="truth-false">F</td></tr></tbody></table></div></details>
+        </article>
+        <article class="connector-card" id="ejemplo-condicional">
+          <div class="connector-heading"><span class="connector-symbol" aria-hidden="true">→</span><h3>Condicional</h3><code>p → q</code></div>
+          <p class="connector-atoms">p = «estudio» · q = «apruebo»</p><p class="connector-sentence">«Si estudio, entonces apruebo.»</p><p class="connector-meaning">Es falsa solo si estudio y no apruebo. En lógica proposicional, si no estudio, la condicional es verdadera tanto si apruebo como si no.</p>
+          <details class="connector-truth"><summary>Ver tabla de verdad: condicional</summary><div class="table-scroll"><table><caption class="sr-only">Tabla de verdad de condicional</caption><thead><tr><th scope="col">p</th><th scope="col">q</th><th scope="col">p → q</th></tr></thead><tbody><tr><td>V</td><td>V</td><td class="truth-true">V</td></tr><tr><td>V</td><td>F</td><td class="truth-false">F</td></tr><tr><td>F</td><td>V</td><td class="truth-true">V</td></tr><tr><td>F</td><td>F</td><td class="truth-true">V</td></tr></tbody></table></div></details>
+        </article>
+        <article class="connector-card" id="ejemplo-bicondicional">
+          <div class="connector-heading"><span class="connector-symbol" aria-hidden="true">↔</span><h3>Bicondicional</h3><code>p ↔ q</code></div>
+          <p class="connector-atoms">p = «entro» · q = «tengo pase»</p><p class="connector-sentence">«Entro si y solo si tengo pase.»</p><p class="connector-meaning">Exige las dos direcciones: si entro, tengo pase; y si tengo pase, entro. Es verdadera cuando ambas proposiciones tienen el mismo valor de verdad.</p>
+          <details class="connector-truth"><summary>Ver tabla de verdad: bicondicional</summary><div class="table-scroll"><table><caption class="sr-only">Tabla de verdad de bicondicional</caption><thead><tr><th scope="col">p</th><th scope="col">q</th><th scope="col">p ↔ q</th></tr></thead><tbody><tr><td>V</td><td>V</td><td class="truth-true">V</td></tr><tr><td>V</td><td>F</td><td class="truth-false">F</td></tr><tr><td>F</td><td>V</td><td class="truth-false">F</td></tr><tr><td>F</td><td>F</td><td class="truth-true">V</td></tr></tbody></table></div></details>
+        </article>
+      </div>
+      <p class="connectors-tip"><strong>La diferencia clave:</strong> «o» (∨) permite ambas opciones; «o, pero no ambos» (△) exige una sola.</p>
+    </section>
 
     <section id="reglas" class="rules-section"><div class="section-heading"><div><p class="eyebrow">TU CAJA DE HERRAMIENTAS</p><h2>Reconoce la forma de razonar.</h2></div><p class="section-description">Carga una regla, cambia sus premisas<br>y explora qué sucede.</p></div><div class="rule-grid">
       <article class="rule-card"><span class="rule-symbol">MP</span><div><h3>Modus ponens</h3><p>Del antecedente al consecuente.</p><code>p → q, p ⊨ q</code></div><button type="button" data-example="mp" aria-label="Explorar modus ponens">Explorar</button></article>
