@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Un taller de inferencia proposicional para construir argumentos, comprobar su validez y explorar reglas y contraejemplos.">
-  <meta name="theme-color" content="#172838">
-  <title>InferenciaLab · Taller de argumentos</title>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <link rel="icon" href="./favicon.svg?v=2">
+  <meta name="theme-color" content="#06123a">
+  <title>LogicLab · Taller de argumentos</title>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="icon" href="./favicon.svg?v=5">
   <script src="./app.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#laboratorio">Ir al laboratorio</a>
 <aside class="rail" aria-label="Navegación del laboratorio">
-  <a class="brand" href="#" aria-label="InferenciaLab, inicio"><span class="brand-mark" aria-hidden="true">⊨</span><span>inferencia<span class="brand-lab">lab.</span></span></a>
+  <a class="brand" href="#" aria-label="LogicLab, inicio"><img class="brand-logo" src="./logo-logiclab.webp" width="160" height="160" alt=""><span>Logic<span class="brand-lab">Lab</span></span></a>
   <p class="rail-label">TU MESA DE TRABAJO</p>
   <nav aria-label="Navegación principal">
     <a class="rail-link selected" href="#laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Laboratorio</a>
@@ -28,7 +28,7 @@
 <div class="app-shell">
   <header class="topbar"><p>LABORATORIO <span>/</span> Inferencia proposicional</p><span class="topbar-symbols" aria-hidden="true">¬ &nbsp; ∧ &nbsp; ∨ &nbsp; △ &nbsp; → &nbsp; ↔</span></header>
   <main>
-    <section class="intro" aria-labelledby="page-title"><div><p class="eyebrow">CONSTRUYE · COMPRUEBA · COMPRENDE</p><h1 id="page-title">Pon tus ideas a prueba.</h1><p>Escribe tus premisas, plantea una conclusión y descubre si una cosa se sigue de la otra.</p></div><div class="intro-note"><span>Hasta 8 premisas</span><span>6 variables</span><span>Tabla completa</span></div></section>
+    <section class="intro" aria-labelledby="page-title"><div><p class="eyebrow">EXPERIMENTA · RAZONA · DEMUESTRA</p><h1 id="page-title">Pon tus ideas a prueba.</h1><p>Escribe tus premisas, plantea una conclusión y descubre si una cosa se sigue de la otra.</p></div><div class="intro-note"><span>Hasta 8 premisas</span><span>6 variables</span><span>Tabla completa</span></div></section>
 
     <section id="laboratorio" class="workspace" aria-label="Laboratorio de inferencia">
       <form id="argument-form" class="editor paper" novalidate>
@@ -75,7 +75,7 @@
       <details><summary>¿Qué símbolos y expresiones puedo utilizar?</summary><p>Negación ¬ (~), conjunción ∧ (&amp;), disyunción inclusiva ∨ (|), exclusiva △ (también ⊕, ^ o xor), condicional → (-&gt;) y bicondicional ↔ (&lt;-&gt;). Prioridad: ¬, ∧, (∨ y △), →, ↔. Las disyunciones se agrupan a la izquierda y los condicionales a la derecha. Usa paréntesis para otro alcance.</p><p>En enunciados utiliza las definiciones exactas de las letras: «si estudio entonces apruebo», «estudio pero apruebo», «estudio o apruebo, pero no ambos». «No es cierto que» niega lo que sigue: agrupa una expresión completa con paréntesis. «Solo si» conserva el orden; «si» entre proposiciones lo invierte. No se interpretan frases libres, cuantificadores ni relaciones causales o temporales.</p></details>
     </div></section>
   </main>
-  <footer><span><strong>InferenciaLab</strong> · Taller de argumentos</span><span>Construido para explorar, no para memorizar.</span></footer>
+  <footer><span><strong>LogicLab</strong> · Taller de argumentos</span><span>Construido para explorar, no para memorizar.</span></footer>
 </div>
 <noscript>Activa JavaScript para utilizar el laboratorio.</noscript>
 </body>

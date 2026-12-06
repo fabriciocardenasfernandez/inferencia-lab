@@ -1,4 +1,4 @@
-# InferenciaLab: laboratorio web de inferencia proposicional
+# LogicLab: laboratorio web de inferencia proposicional
 
 Introduce premisas y una conclusión. El motor Python revisa todas las combinaciones de valores para determinar si la conclusión es consecuencia lógica de las premisas. Reconoce directamente varias reglas comunes y, cuando el argumento es inválido, muestra un contraejemplo.
 

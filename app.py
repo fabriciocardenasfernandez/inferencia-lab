@@ -1,4 +1,4 @@
-"""Servidor local de InferenciaLab. Ejecutar: python app.py"""
+"""Servidor local de LogicLab. Ejecutar: python app.py"""
 import argparse
 import json
 import threading
@@ -13,14 +13,15 @@ ASSETS = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/
           "/style.css": ("style.css", "text/css"), "/app.js": ("app.js", "text/javascript"),
           "/motor_inferencia.py": ("motor_inferencia.py", "text/plain"),
           "/inferencia-python.zip": ("inferencia-python.zip", "application/zip"),
-          "/favicon.svg": ("favicon.svg", "image/svg+xml")}
+          "/favicon.svg": ("favicon.svg", "image/svg+xml"),
+          "/logo-logiclab.webp": ("logo-logiclab.webp", "image/webp")}
 
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self, code, content, mime="application/json"):
         body = json.dumps(content, ensure_ascii=False).encode() if mime == "application/json" else content
         self.send_response(code)
-        self.send_header("Content-Type", mime + ("; charset=utf-8" if mime != "application/zip" else ""))
+        self.send_header("Content-Type", mime + ("; charset=utf-8" if not mime.startswith("image/") and mime != "application/zip" else ""))
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
@@ -59,7 +60,7 @@ def main():
     except OSError as exc:
         parser.exit(1, f"No se pudo abrir el puerto: {exc}. Prueba python app.py --port 8001\n")
     url = f"http://127.0.0.1:{server.server_port}"
-    print(f"InferenciaLab: {url}\nCierra con Ctrl+C.", flush=True)
+    print(f"LogicLab: {url}\nCierra con Ctrl+C.", flush=True)
     if not args.no_browser:
         threading.Timer(0.4, webbrowser.open, args=(url,)).start()
     try:
